@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://uc7lhtpowsml"]
+
+[ext_resource type="Script" uid="uid://qn6iwfinqvm8" path="res://bullet.gd" id="1_v7oki"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v7oki"]
+height = 2.0131836
+
+[node name="Bullet" type="Area3D" unique_id=1198646377]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_v7oki")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=337882614]
+transform = Transform3D(1.5, 0, 0, 0, -6.556708e-08, 1.5, 0, -1.5, -6.556708e-08, 0, 4.3404277e-10, 0.009929742)
+shape = SubResource("CapsuleShape3D_v7oki")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1544640622]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+sides = 42
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=581867441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.99)
+rings = 40
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="." unique_id=558235851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.99)
+rings = 40
+
+[node name="Timer" type="Timer" parent="." unique_id=921440459]
+wait_time = 2.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://xqwf4aqkbdex"]
+
+[ext_resource type="Script" uid="uid://bke4ukscuasoq" path="res://decal.gd" id="1_gp4dy"]
+[ext_resource type="Texture2D" uid="uid://dxnhmkrmyoxfm" path="res://Decal_PNG.png" id="2_gp4dy"]
+
+[node name="Decal" type="Node3D" unique_id=1232392152]
+script = ExtResource("1_gp4dy")
+
+[node name="Timer" type="Timer" parent="." unique_id=229645478]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=15804840]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+texture = ExtResource("2_gp4dy")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

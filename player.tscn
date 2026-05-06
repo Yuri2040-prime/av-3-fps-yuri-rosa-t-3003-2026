@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cujvbsknr48br"]
+
+[ext_resource type="Script" uid="uid://c4k36useqr4ra" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://0fyv32myg2rv" path="res://weapon.tscn" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://uc7lhtpowsml" path="res://bullet.tscn" id="3_i3pqv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqtel"]
+size = Vector3(0.6, 1.1, 0.6)
+
+[node name="Player" type="CharacterBody3D" unique_id=1288615360]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=711790943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_hqtel")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=584386624]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.6, 0)
+current = true
+fov = 85.0
+
+[node name="WeaponHolder" type="Node3D" parent="Camera3D" unique_id=415118041]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Weapon" parent="Camera3D/WeaponHolder" unique_id=931124768 instance=ExtResource("2_i3pqv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.3, -0.8)
+bullet_scene = ExtResource("3_i3pqv")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=10050199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)

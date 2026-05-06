@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0fyv32myg2rv"]
+
+[ext_resource type="Script" uid="uid://b4q8tt03u88oj" path="res://weapon.gd" id="1_swcir"]
+[ext_resource type="AudioStream" uid="uid://bi7028ve8cik8" path="res://Som_Tiro.wav" id="2_o2wld"]
+
+[node name="Weapon" type="Node3D" unique_id=931124768]
+script = ExtResource("1_swcir")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1370465921]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1703779448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="Timer" type="Timer" parent="." unique_id=2085082328]
+wait_time = 0.2
+one_shot = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1821847071]
+stream = ExtResource("2_o2wld")
+volume_db = -5.0
+max_distance = 50.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

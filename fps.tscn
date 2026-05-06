@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dy241raerhss5"]
+
+[ext_resource type="PackedScene" uid="uid://cujvbsknr48br" path="res://player.tscn" id="1_3w8p6"]
+[ext_resource type="Script" uid="uid://cofjyg8lg36hw" path="res://spawner.gd" id="2_pkv5w"]
+[ext_resource type="PackedScene" uid="uid://bytxidyi85xil" path="res://enemy.tscn" id="3_o3rug"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3rug"]
+
+[sub_resource type="Environment" id="Environment_pkv5w"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[node name="FPS" type="Node3D" unique_id=1198165912]
+
+[node name="World" type="Node3D" parent="." unique_id=335301993]
+
+[node name="StaticObjects" type="Node3D" parent="World" unique_id=1294483528]
+
+[node name="Ground" type="CSGBox3D" parent="World/StaticObjects" unique_id=1204168760]
+transform = Transform3D(50, 0, 0, 0, 0.8, 0, 0, 0, 50, 0, -1, 0)
+use_collision = true
+material = SubResource("StandardMaterial3D_o3rug")
+
+[node name="Wall_1" type="CSGBox3D" parent="World/StaticObjects" unique_id=850304174]
+transform = Transform3D(50, 0, 0, 0, 5, 0, 0, 0, 1, 0, 2, -25)
+use_collision = true
+
+[node name="Wall_2" type="CSGBox3D" parent="World/StaticObjects" unique_id=1514844554]
+transform = Transform3D(50, 0, 0, 0, 5, 0, 0, 0, 1, 0, 2, 25)
+use_collision = true
+
+[node name="Wall_3" type="CSGBox3D" parent="World/StaticObjects" unique_id=1786205559]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 50, -25, 2, 0)
+use_collision = true
+
+[node name="Wall_4" type="CSGBox3D" parent="World/StaticObjects" unique_id=1032044219]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 50, 25, 2, 0)
+use_collision = true
+
+[node name="Props" type="Node3D" parent="World" unique_id=189701898]
+
+[node name="Enemies" type="Node3D" parent="World" unique_id=1549694215]
+
+[node name="Enemy" parent="World/Enemies" unique_id=1931967347 instance=ExtResource("3_o3rug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1731261602]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=712186089]
+environment = SubResource("Environment_pkv5w")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1076805389]
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=133473306]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=2055010575]
+offset_right = 40.0
+offset_bottom = 40.0
+max_value = 3.0
+value = 3.0
+
+[node name="Player" parent="." unique_id=1288615360 instance=ExtResource("1_3w8p6")]
+
+[node name="Spawner" type="Node3D" parent="." unique_id=2109834821]
+script = ExtResource("2_pkv5w")
+enemy_scene = ExtResource("3_o3rug")
+
+[node name="Timer" type="Timer" parent="Spawner" unique_id=2017332161]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
